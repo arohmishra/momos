@@ -136,7 +136,7 @@ button:focus-visible{outline:3px solid #fff}
 <canvas id="fx"></canvas>
 <script>
 const $=s=>document.querySelector(s);
-const IMG={"bike": "images/bike.jpg", "smile": "images/smile.jpg", "ice": "images/ice.jpg", "selfie": "images/selfie.jpg"};
+const IMG={"bike": "bike.jpg", "smile": "smile.jpg", "ice": "ice.jpg", "selfie": "selfie.jpg"};
 /* sound */
 let ac,mute=false,tune=[];
 function note(f,d=.25,t=0,v=.12){if(mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d);tune.push(o)}catch(e){}}
